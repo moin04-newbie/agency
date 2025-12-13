@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import sxsLogo from "@/assets/sxs-logo.jpeg";
@@ -10,13 +10,34 @@ const menuItems = [
   { label: "HOME", href: "/" },
   { label: "ABOUT", href: "/#about" },
   { label: "SERVICES", href: "/#services" },
+  { label: "PROJECTS", href: "/projects" },
   { label: "CONTACT", href: "/contact" },
   { label: "CAREERS", href: "/careers" },
-  { label: "PROJECTS", href: "/#projects" },
 ];
 
 export const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolledDown, setIsScrolledDown] = useState(false);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        // Scrolling down
+        setIsScrolledDown(true);
+      } else if (currentScrollY < lastScrollY) {
+        // Scrolling up
+        setIsScrolledDown(false);
+      }
+      
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
 
   const handleMenuClick = (href: string) => {
     setMenuOpen(false);
@@ -31,7 +52,7 @@ export const Header = () => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50">
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ${isScrolledDown ? '-translate-y-full' : 'translate-y-0'}`}>
         <div className="container mx-auto px-4 py-4">
           <div className="flex justify-center">
             <div className="flex items-center gap-6 rounded-full bg-white/20 border border-white/25 backdrop-blur-xl px-5 md:px-8 py-3 shadow-lg w-full max-w-4xl">
@@ -106,9 +127,9 @@ export const Header = () => {
         </nav>
 
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-center">
-          <p className="text-muted-foreground mb-2">Want an actual Hamburger?</p>
-          <a href="mailto:connect@creativefue.io" className="text-primary font-semibold hover:underline">
-            connect@creativefue.io
+          <p className="text-muted-foreground mb-2">Want to get in touch?</p>
+          <a href="mailto:hello@scalexstudios.com" className="text-primary font-semibold hover:underline">
+            hello@scalexstudios.com
           </a>
         </div>
       </div>

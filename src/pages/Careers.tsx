@@ -9,38 +9,38 @@ const Careers = () => {
 
   const sections = [
     {
-      title: "WHO",
-      subtitle: "We Are?",
-      label: "Who We Are",
+      title: "OUR",
+      subtitle: "Services",
+      label: "Our Services",
       content: {
-        headline: "Where Creativity Knows No Bounds: Join ScaleX Studios",
+        headline: "Comprehensive Solutions for Your Brand's Success",
         description: [
-          "ScaleX Studios, A dynamic marketing agency at the forefront of India's rapid growth. Our passion lies in empowering brands with remarkable success stories, wrapped in wit, trendiness, and forward-thinking strategies.",
-          "Humour is our secret ingredient, infusing every project with a delightful twist. We take pride in seeking a diverse clientele, knowing that each collaboration brings fresh perspectives and unique challenges."
+          "At ScaleX Studios, we offer a full spectrum of creative and marketing services designed to elevate your brand and drive measurable results. From strategic planning to creative execution, we provide end-to-end solutions that transform your vision into reality.",
+          "Our services include video production & motion graphics, meme marketing, content marketing, ad production, web development, brand identity design, social media management, and digital strategy. We combine creativity with data-driven insights to deliver campaigns that resonate with your audience and achieve your business objectives."
         ]
       }
     },
     {
       title: "WHAT",
-      subtitle: "We Are Looking For?",
-      label: "What we are looking for",
+      subtitle: "We Do For You",
+      label: "What We Do For You",
       content: {
-        headline: "Passionate Creators Who Think Different",
+        headline: "Empowering Brands with Creative Excellence",
         description: [
-          "We're looking for innovative minds who aren't afraid to challenge the status quo. People who bring fresh perspectives and creative solutions to every project.",
-          "If you're passionate about marketing, love to experiment with new ideas, and thrive in a fast-paced creative environment, we want to hear from you."
+          "We help businesses of all sizes build memorable brands and create meaningful connections with their audiences. Our team works closely with you to understand your goals, identify opportunities, and develop strategies that drive growth.",
+          "Whether you need a complete brand overhaul, a viral marketing campaign, a stunning website, or engaging video content, we have the expertise and creativity to bring your ideas to life. We handle everything from concept to execution, ensuring every project meets the highest standards of quality and effectiveness."
         ]
       }
     },
     {
-      title: "WHY",
-      subtitle: "Join ScaleX Studios?",
-      label: "Why Join ScaleX Studios?",
+      title: "HOW",
+      subtitle: "We Help You",
+      label: "How We Help You",
       content: {
-        headline: "Be Part of Something Extraordinary",
+        headline: "Transforming Ideas into Impactful Results",
         description: [
-          "At ScaleX Studios, we believe in nurturing talent and fostering innovation. You'll work on exciting projects for leading brands, collaborate with creative minds, and grow your career in a supportive environment.",
-          "We offer competitive compensation, flexible work arrangements, continuous learning opportunities, and a culture that celebrates creativity and success."
+          "Our approach combines strategic thinking with creative innovation. We start by understanding your business, your audience, and your goals. Then we craft tailored solutions that not only look great but also deliver real business value.",
+          "We leverage the latest trends, technologies, and creative techniques to ensure your brand stands out in a crowded marketplace. With our expertise in digital marketing, creative production, and brand development, we help you build a strong online presence, engage your target audience, and achieve sustainable growth."
         ]
       }
     }
@@ -81,7 +81,7 @@ const Careers = () => {
                 size="lg"
                 className="bg-brand-orange hover:bg-brand-orange/90 text-foreground font-semibold text-lg px-8 py-6 rounded-full"
               >
-                Apply Now
+                Get Started
                 <ArrowUpRight className="ml-2 w-5 h-5" />
               </Button>
             </div>
@@ -141,7 +141,7 @@ const Careers = () => {
               <Button
                 className="bg-brand-orange hover:bg-brand-orange/90 text-foreground"
               >
-                Apply Now
+                Get Started
                 <ArrowUpRight className="ml-2 w-5 h-5" />
               </Button>
             </div>
