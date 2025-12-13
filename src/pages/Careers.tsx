@@ -110,7 +110,7 @@ const Careers = () => {
               ))}
             </div>
 
-            <div className="mb-8">
+            <div className="mb-8 -mt-8">
               <p className="text-white/80 text-sm uppercase tracking-wider mb-4">
                 {sections[activeSection].label.toUpperCase()}
               </p>

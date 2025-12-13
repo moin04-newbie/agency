@@ -131,7 +131,7 @@ const Projects = () => {
         
         <div className="max-w-7xl w-full px-6 py-24 relative z-10">
           {/* Projects text - Upper left corner */}
-          <h1 className="absolute -top-48 -left-24 md:-top-44 md:-left-40 text-7xl md:text-9xl font-black text-black leading-none z-20">
+          <h1 className="absolute -top-52 -left-24 md:-top-48 md:-left-40 text-7xl md:text-9xl font-black text-black leading-none z-20">
             Projects
           </h1>
           
@@ -175,9 +175,9 @@ const Projects = () => {
                   rel="noopener noreferrer"
                   className="block group"
                 >
-                  <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-gray-900 to-black border border-white/10 hover:border-white/20 transition-all duration-300 hover:scale-[1.02]">
+                  <div className="relative rounded-3xl overflow-hidden bg-black border border-white/10 hover:border-white/20 transition-all duration-300 hover:scale-[1.02]">
                     <div
-                      className="absolute inset-0 bg-cover bg-center opacity-40 group-hover:opacity-50 transition-opacity"
+                      className="absolute inset-0 bg-cover bg-center"
                       style={{ backgroundImage: `url(${group.large.image})` }}
                     />
                     <div className="relative p-12 md:p-16 min-h-[500px] md:min-h-[600px] flex flex-col justify-between">
@@ -216,9 +216,9 @@ const Projects = () => {
                       rel="noopener noreferrer"
                       className="block group"
                     >
-                      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-gray-900 to-black border border-white/10 hover:border-white/20 transition-all duration-300 hover:scale-[1.02] min-h-[400px]">
+                      <div className="relative rounded-3xl overflow-hidden bg-black border border-white/10 hover:border-white/20 transition-all duration-300 hover:scale-[1.02] min-h-[400px]">
                         <div
-                          className="absolute inset-0 bg-cover bg-center opacity-40 group-hover:opacity-50 transition-opacity"
+                          className="absolute inset-0 bg-cover bg-center"
                           style={{ backgroundImage: `url(${project.image})` }}
                         />
                         <div className="relative p-8 md:p-12 h-full flex flex-col justify-between">
