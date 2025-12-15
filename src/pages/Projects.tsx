@@ -1,8 +1,11 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { Plus, ExternalLink } from "lucide-react";
+import { Plus, ExternalLink, ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import projectImage from "@/assets/Project.png";
+import mock2 from "@/assets/mock2.png";
+import mock3 from "@/assets/mock3.png";
+import mock1 from "@/assets/mock1.png";
+import mock4 from "@/assets/mock4.png";
 
 interface Project {
   id: string;
@@ -22,8 +25,8 @@ const projects: Project[] = [
     subtitle: "India",
     description: "3D Website & Photography",
     category: "3D Website & Photography",
-    url: "https://hashmint.in",
-    image: "https://images.unsplash.com/photo-1558655146-364adaf1fcc9?w=800&h=600&fit=crop",
+    url: "https://obys-agency-flame.vercel.app/",
+    image: mock2,
   },
   {
     id: "summr",
@@ -31,17 +34,17 @@ const projects: Project[] = [
     subtitle: "India",
     description: "Brand Identity & Web Design",
     category: "Brand Identity & Web",
-    url: "https://summr.in",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
+    url: "https://new-health-lyart.vercel.app/",
+    image: mock3,
   },
   {
     id: "bcf",
-    title: "BCF",
-    subtitle: "Cast Factory",
-    description: "Industrial Branding",
-    category: "Branding",
-    url: "https://bcfcastfactory.com",
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=400&fit=crop",
+    title: "",
+    subtitle: "",
+    description: "",
+    category: "",
+    url: "https://tala-gamma.vercel.app/",
+    image: mock4,
   },
   {
     id: "medium-turtles",
@@ -49,8 +52,8 @@ const projects: Project[] = [
     subtitle: "",
     description: "Brand Identity, Web & App",
     category: "Brand Identity, Web & App",
-    url: "https://mediumturtles.com",
-    image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=600&fit=crop",
+    url: "https://mindmarket.com/",
+    image: mock1,
   },
   {
     id: "panchayat",
@@ -115,52 +118,57 @@ const Projects = () => {
     <div className="min-h-screen bg-black">
       <Header />
 
-      {/* Hero Section - Black Background */}
-      <section className="min-h-screen flex items-center justify-center relative bg-black overflow-hidden">
-        {/* Dark Sidebar */}
-        <div className="fixed left-0 top-0 bottom-0 w-2 bg-white/10 z-[1]" />
-        
-        {/* Project Image Card - Left side, absolutely positioned, vertically centered */}
-        <div className="absolute left-0 top-0 bottom-0 w-1/2 rounded-3xl overflow-hidden pointer-events-none z-10 flex items-center justify-center">
-          <img 
-            src={projectImage} 
-            alt="Project card" 
-            style={{ height: '100%', width: '100%', objectFit: 'cover' }}
-          />
-        </div>
-        
-        <div className="max-w-7xl w-full px-6 py-24 relative z-10">
-          {/* Projects text - Upper left corner */}
-          <h1 className="absolute -top-52 -left-24 md:-top-48 md:-left-40 text-7xl md:text-9xl font-black text-black leading-none z-20">
-            Projects
-          </h1>
-          
-          {/* © 2025 - Aligned below Projects "P" */}
-          <p className="absolute -top-16 -left-24 md:-top-12 md:-left-40 text-black/60 text-sm z-20">
-            © 2025
-          </p>
-          
-          <div className="flex items-start justify-between gap-12">
-            <div className="flex-1 ml-8 md:ml-80">
-              <div className="mb-20">
-                <span className="text-white/60 text-sm font-medium"></span>
-              </div>
-            </div>
-            <div className="flex-1 max-w-md">
-              <p className="text-white/80 text-base leading-relaxed">
-                We've helped businesses across
-                <br />
-                industries achieve their goals. Here
-                <br />
-                are some of our recent projects.
-              </p>
-            </div>
+      {/* Hero Section - Solid Dark Layout */}
+      <section
+        className="min-h-screen flex items-center relative overflow-hidden px-10 md:px-16 pt-16"
+        style={{
+          backgroundColor: "#05070b",
+        }}
+      >
+        <div className="max-w-6xl w-full relative z-10 text-white space-y-8 py-12 md:py-20">
+          <button className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-900 border border-gray-700 hover:border-white transition-colors text-sm font-medium shadow-lg">
+            Watch Demo
+            <span className="w-6 h-6 rounded-full bg-white text-black text-[10px] flex items-center justify-center">▶</span>
+          </button>
+
+          <div className="space-y-4">
+            <h1 className="text-5xl md:text-7xl font-black leading-tight drop-shadow-lg">
+              Create real-time dashboards
+              <br className="hidden md:block" />
+              without writing code
+            </h1>
+            <p className="text-lg md:text-xl text-white max-w-2xl">
+              We help teams turn live data into beautiful, customizable dashboards—no devs required. Share insights, not spreadsheets.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <Button
+              size="lg"
+              className="px-6 py-3 rounded-full bg-white text-black hover:bg-gray-200 transition-colors flex items-center gap-2 shadow-lg"
+            >
+              Build your first dashboard
+              <ExternalLink className="w-4 h-4" />
+            </Button>
+
+            <button
+              onClick={() => {
+                const projectsSection = document.getElementById("projects-grid");
+                if (projectsSection) {
+                  projectsSection.scrollIntoView({ behavior: "smooth" });
+                }
+              }}
+              className="w-12 h-12 rounded-full bg-gray-900 border border-gray-700 hover:border-white transition-colors flex items-center justify-center text-white shadow-lg"
+              aria-label="Scroll to projects"
+            >
+              <ArrowDown className="w-5 h-5" />
+            </button>
           </div>
         </div>
       </section>
 
       {/* Projects Grid Section - Dark Background */}
-      <section className="px-4 md:px-12 py-24 bg-black relative overflow-hidden">
+      <section className="px-10 md:px-16 py-24 bg-black relative overflow-hidden">
         <div className="w-full relative z-10">
           {/* Header with Works title and Add button */}
 
@@ -175,7 +183,7 @@ const Projects = () => {
                   rel="noopener noreferrer"
                   className="block group"
                 >
-                  <div className="relative rounded-3xl overflow-hidden bg-black border border-white/10 hover:border-white/20 transition-all duration-300 hover:scale-[1.02]">
+                  <div className="relative rounded-3xl overflow-hidden bg-black border border-gray-800 hover:border-white transition-all duration-300 hover:scale-[1.02]">
                     <div
                       className="absolute inset-0 bg-cover bg-center"
                       style={{ backgroundImage: `url(${group.large.image})` }}
@@ -187,16 +195,16 @@ const Projects = () => {
                             {group.large.title}
                           </h3>
                           {group.large.subtitle && (
-                            <span className="text-3xl md:text-5xl font-black text-white/80 leading-tight">
+                            <span className="text-3xl md:text-5xl font-black text-white leading-tight">
                               {group.large.subtitle}
                             </span>
                           )}
                         </div>
-                        <p className="text-xl md:text-2xl text-white/70 font-medium">
+                        <p className="text-xl md:text-2xl text-white font-medium">
                           {group.large.description}
                         </p>
                       </div>
-                      <div className="flex items-center gap-2 text-white/60 group-hover:text-white transition-colors">
+                      <div className="flex items-center gap-2 text-gray-200 group-hover:text-white transition-colors">
                         <span className="text-sm font-medium">View Project</span>
                         <ExternalLink className="w-4 h-4" />
                       </div>
@@ -216,7 +224,7 @@ const Projects = () => {
                       rel="noopener noreferrer"
                       className="block group"
                     >
-                      <div className="relative rounded-3xl overflow-hidden bg-black border border-white/10 hover:border-white/20 transition-all duration-300 hover:scale-[1.02] min-h-[400px]">
+                      <div className="relative rounded-3xl overflow-hidden bg-black border border-gray-800 hover:border-white transition-all duration-300 hover:scale-[1.02] min-h-[400px]">
                         <div
                           className="absolute inset-0 bg-cover bg-center"
                           style={{ backgroundImage: `url(${project.image})` }}
@@ -228,16 +236,16 @@ const Projects = () => {
                                 {project.title}
                               </h3>
                               {project.subtitle && (
-                                <span className="text-2xl md:text-3xl font-black text-white/80 leading-tight">
+                                <span className="text-2xl md:text-3xl font-black text-white leading-tight">
                                   {project.subtitle}
                                 </span>
                               )}
                             </div>
-                            <p className="text-lg md:text-xl text-white/70 font-medium">
+                            <p className="text-lg md:text-xl text-white font-medium">
                               {project.description}
                             </p>
                           </div>
-                          <div className="flex items-center gap-2 text-white/60 group-hover:text-white transition-colors mt-4">
+                          <div className="flex items-center gap-2 text-gray-200 group-hover:text-white transition-colors mt-4">
                             <span className="text-sm font-medium">View Project</span>
                             <ExternalLink className="w-4 h-4" />
                           </div>
